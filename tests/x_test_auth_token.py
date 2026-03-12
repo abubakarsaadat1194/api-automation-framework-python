@@ -1,9 +1,14 @@
 from services.user_service import UserService
 
 
-def test_auth_token():
+def test_login_success():
 
-    response = UserService.create_token()
+    response = UserService.login()
+
     assert response.status_code == 200
+
     data = response.json()
+
     assert "token" in data
+    assert data["token"] is not None
+    assert isinstance(data["token"], str)
